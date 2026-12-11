@@ -1,5 +1,6 @@
 import type React from 'react'
 import { Link } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import type { Note } from '../api'
 import { formatDate, lastChange, noteColor, noteTilt } from '../lib/notes'
 
@@ -23,9 +24,12 @@ export function NotePaper({ note, index = 0, fill = false, lifted = false }: Pap
       className={`note-shadow paper-sheen relative flex flex-col rounded-[3px] px-5 pt-7 pb-4 transition-all duration-200 group-focus-visible:ring-4 group-focus-visible:ring-amber-300 ${motion} ${fill ? 'h-full' : ''} ${color.paper} ${color.ink}`}
       style={{ '--tilt': `${noteTilt(note.id)}deg`, animationDelay: `${Math.min(index, 12) * 35}ms` } as React.CSSProperties}
     >
-      <span
-        className={`pin absolute -top-2 left-1/2 size-[1.1rem] -translate-x-1/2 ${color.pin}`}
-      />
+      {/* every third note is taped up instead of pinned */}
+      {note.id % 3 === 0 ? (
+        <span className="tape absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2" />
+      ) : (
+        <span className={`pin absolute -top-2 left-1/2 size-[1.1rem] -translate-x-1/2 ${color.pin}`} />
+      )}
       <h2 className="font-hand text-[1.7rem] leading-tight font-bold break-words">
         {note.title || <span className="opacity-50">Untitled</span>}
       </h2>
@@ -52,6 +56,19 @@ export function NoteCard({ note, index }: { note: Note; index: number }) {
   return (
     <Link to={`/notes/${note.id}`} className="group mb-6 block break-inside-avoid focus:outline-none">
       <NotePaper note={note} index={index} />
+    </Link>
+  )
+}
+
+/** Dashed slot after the last note. */
+export function NewNoteTile() {
+  return (
+    <Link
+      to="/notes/new"
+      className="group mb-6 flex min-h-40 break-inside-avoid flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-amber-100/30 bg-stone-950/15 text-amber-100/70 transition hover:border-amber-200/70 hover:bg-amber-100/10 hover:text-amber-50 focus-visible:outline-2 focus-visible:outline-amber-300"
+    >
+      <Plus className="size-8 transition group-hover:scale-110 group-hover:rotate-90" strokeWidth={1.75} />
+      <span className="font-hand text-2xl font-bold">Pin a new note</span>
     </Link>
   )
 }

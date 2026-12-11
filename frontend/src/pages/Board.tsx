@@ -5,7 +5,7 @@ import { api, errorMessage, type Note } from '../api'
 import { useAuth } from '../auth'
 import { useToast } from '../toast'
 import { TopBar } from '../components/TopBar'
-import { NoteCard, NoteCardSkeleton } from '../components/NoteCard'
+import { NewNoteTile, NoteCard, NoteCardSkeleton } from '../components/NoteCard'
 import { NoteEditor } from '../components/NoteEditor'
 import { SortableBoard } from '../components/SortableBoard'
 import { sortNotes, type SortMode } from '../lib/notes'
@@ -176,6 +176,7 @@ export default function Board() {
             {visible.map((n, i) => (
               <NoteCard key={n.id} note={n} index={i} />
             ))}
+            {!query.trim() && <NewNoteTile />}
           </div>
         )}
       </main>

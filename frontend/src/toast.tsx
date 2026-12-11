@@ -34,17 +34,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role="status"
-            className="animate-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-xl bg-stone-900/95 px-4 py-3 text-sm text-stone-50 shadow-2xl ring-1 ring-white/10 backdrop-blur"
+            className={`animate-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border-l-4 bg-paper px-4 py-3 text-sm font-medium text-stone-800 shadow-2xl ${t.kind === 'success' ? 'border-emerald-500' : 'border-rose-500'}`}
           >
             {t.kind === 'success' ? (
-              <CheckCircle2 className="size-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="size-5 shrink-0 text-emerald-600" />
             ) : (
-              <AlertCircle className="size-5 shrink-0 text-rose-400" />
+              <AlertCircle className="size-5 shrink-0 text-rose-600" />
             )}
             <span>{t.text}</span>
             <button
               onClick={() => dismiss(t.id)}
-              className="ml-1 rounded p-0.5 text-stone-400 hover:text-white"
+              className="ml-1 rounded p-0.5 text-stone-400 hover:text-stone-900"
               aria-label="Dismiss"
             >
               <X className="size-4" />

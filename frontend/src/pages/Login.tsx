@@ -67,15 +67,13 @@ export default function Login() {
           required
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
-          hint={
-            <TextLink to="/reset-password">
-              <span className="text-xs">Forgot password?</span>
-            </TextLink>
-          }
         />
         <Button type="submit" loading={loading} icon={<LogIn className="size-4" />} className="w-full">
           Sign in
         </Button>
+        <div className="text-center text-sm">
+          <TextLink to="/reset-password">Forgot password?</TextLink>
+        </div>
       </form>
     </AuthLayout>
   )

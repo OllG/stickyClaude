@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, LayoutGrid, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, LayoutGrid, LogOut, StickyNote, UserRound } from 'lucide-react'
 import { useAuth } from '../auth'
 import { Logo } from './Logo'
 
@@ -13,8 +13,8 @@ export function TopBar({ children }: { children?: ReactNode }) {
             <Logo light />
           </span>
           <span className="sm:hidden">
-            <span className="grid size-9 place-items-center rounded-xl bg-amber-300 font-hand text-2xl font-bold text-stone-900 -rotate-6">
-              S
+            <span className="grid size-9 place-items-center rounded-xl bg-amber-300 text-stone-900 -rotate-6">
+              <StickyNote className="size-5" strokeWidth={2.25} />
             </span>
           </span>
         </Link>

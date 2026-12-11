@@ -15,7 +15,7 @@ import {
 import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import type { Note } from '../api'
-import { NotePaper } from './NoteCard'
+import { NewNoteTile, NotePaper } from './NoteCard'
 
 interface Props {
   notes: Note[]
@@ -91,6 +91,7 @@ export function SortableBoard({ notes, onReorder }: Props) {
           {notes.map((n, i) => (
             <SortableNote key={n.id} note={n} index={i} />
           ))}
+          <NewNoteTile />
         </div>
       </SortableContext>
       <DragOverlay dropAnimation={{ duration: 220, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.1)' }}>

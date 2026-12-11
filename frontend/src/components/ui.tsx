@@ -35,19 +35,15 @@ export function Button({ variant = 'primary', loading, icon, children, className
 interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string
   error?: string
-  hint?: ReactNode
 }
 
-export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field({ label, error, hint, id, ...rest }, ref) {
+export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field({ label, error, id, ...rest }, ref) {
   const inputId = id ?? rest.name
   return (
     <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between">
-        <label htmlFor={inputId} className="text-sm font-medium text-stone-700">
-          {label}
-        </label>
-        {hint}
-      </div>
+      <label htmlFor={inputId} className="block text-sm font-medium text-stone-700">
+        {label}
+      </label>
       <input
         ref={ref}
         id={inputId}

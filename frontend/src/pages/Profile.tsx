@@ -57,7 +57,12 @@ export default function Profile() {
         ) : (
           <div className="animate-drop space-y-6">
             <section className="overflow-hidden rounded-2xl bg-paper shadow-2xl ring-1 ring-black/5">
-              <div className="h-24 bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300" />
+              <div className="relative h-28 bg-board">
+                <span className="note-shadow paper-sheen absolute top-5 right-8 rotate-3 bg-amber-200 px-4 py-2 font-hand text-xl font-bold text-stone-800">
+                  <span className="pin absolute -top-2 left-1/2 size-4 -translate-x-1/2 bg-rose-500" />
+                  That's me!
+                </span>
+              </div>
               <div className="px-6 pb-6 sm:px-8">
                 <div className="relative -mt-10 flex items-start gap-4">
                   <span className="grid size-20 place-items-center rounded-2xl bg-stone-900 font-hand text-5xl font-bold text-amber-200 shadow-lg ring-4 ring-[var(--color-paper)]">
