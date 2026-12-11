@@ -1,11 +1,14 @@
 package pl.olpinski.stickynotes.data.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.time.LocalDateTime;
 
 public class UserDetailsDto {
 
     private Long id;
     private String login;
+    @JsonIgnore
     private String password;
     private String mail;
     private String firstName;

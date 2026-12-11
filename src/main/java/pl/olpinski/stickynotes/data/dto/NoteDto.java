@@ -10,6 +10,7 @@ public class NoteDto {
     private String content;
     private LocalDateTime creationTime;
     private LocalDateTime lastEditionTime;
+    private Integer position;
 
     public Long getId() {
         return id;
@@ -57,5 +58,13 @@ public class NoteDto {
 
     public void setLastEditionTime(LocalDateTime lastEditionTime) {
         this.lastEditionTime = lastEditionTime;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
     }
 }

@@ -6,6 +6,9 @@ public class NoteCreationDto {
     private String title;
     private String content;
 
+    public NoteCreationDto() {
+    }
+
     public NoteCreationDto(Long userId, String title, String content) {
         this.userId = userId;
         this.title = title;
@@ -26,5 +29,13 @@ public class NoteCreationDto {
 
     public String getContent() {
         return content;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
     }
 }

@@ -11,7 +11,14 @@ import pl.olpinski.stickynotes.data.repository.NoteRepository;
 import pl.olpinski.stickynotes.data.repository.UserRepository;
 import pl.olpinski.stickynotes.service.NoteService;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -68,6 +75,31 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void RemoveNote(Long idPerUser, Long userId) {
         findGlobalNoteId(idPerUser, userId).ifPresent(noteRepository::deleteById);
+    }
+
+    @Override
+    @Transactional
+    public void reorderNotes(Long userId, List<Long> idPerUserOrder) {
+        Map<Long, Note> byIdPerUser = new LinkedHashMap<>();
+        noteRepository.findAllByUserId(userId).stream()
+                .sorted(Comparator.comparing(Note::getPosition, Comparator.nullsFirst(Comparator.naturalOrder()))
+                        .thenComparing(Note::getIdPerUser))
+                .forEach(note -> byIdPerUser.put(note.getIdPerUser(), note));
+
+        List<Note> ordered = new ArrayList<>();
+        for (Long idPerUser : idPerUserOrder) {
+            Note note = byIdPerUser.remove(idPerUser);
+            if (note == null) {
+                throw new RuntimeException("Unknown or duplicate note id in order: " + idPerUser);
+            }
+            ordered.add(note);
+        }
+        ordered.addAll(byIdPerUser.values());
+
+        for (int i = 0; i < ordered.size(); i++) {
+            ordered.get(i).setPosition(i);
+        }
+        noteRepository.saveAll(ordered);
     }
 
     private Optional<Long> findGlobalNoteId(Long idPerUser, Long userId) {

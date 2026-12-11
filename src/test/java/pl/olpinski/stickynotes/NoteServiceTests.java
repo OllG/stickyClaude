@@ -33,8 +33,8 @@ public class NoteServiceTests {
 
     @Test
     public void sameIdResolvesToEachUsersOwnNote() {
-        assertEquals("Pierwsza notatka", noteService.getNoteById(1L, MIKE).getTitle());
-        assertEquals("Anna - pierwsza", noteService.getNoteById(1L, ANNA).getTitle());
+        assertEquals("Plan: finally learn to juggle", noteService.getNoteById(1L, MIKE).getTitle());
+        assertEquals("Learning Japanese, day one", noteService.getNoteById(1L, ANNA).getTitle());
         assertTrue(noteService.HasAccess(13L, MIKE));
         assertFalse(noteService.HasAccess(13L, ANNA));
         assertFalse("global id must not work", noteService.HasAccess(108L, ANNA));

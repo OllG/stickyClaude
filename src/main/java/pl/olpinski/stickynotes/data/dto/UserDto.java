@@ -1,5 +1,7 @@
 package pl.olpinski.stickynotes.data.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.List;
 import java.util.Set;
 
@@ -8,6 +10,7 @@ public class UserDto {
     private Long id;
 
     private String login;
+    @JsonIgnore
     private String password;
     private String mail;
 

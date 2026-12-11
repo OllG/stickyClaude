@@ -27,6 +27,9 @@ public class UserCreationDto {
     @Size(min = 3, max = 30, message = "Last name should contain between 3 and 30 characters")
     private String lastName;
 
+    public UserCreationDto() {
+    }
+
     public UserCreationDto(String login, String password, String confPassword, String mail, String firstName, String lastName) {
         this.login = login;
         this.password = password;
@@ -58,5 +61,29 @@ public class UserCreationDto {
 
     public String getLastName() {
         return lastName;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setConfPassword(String confPassword) {
+        this.confPassword = confPassword;
+    }
+
+    public void setMail(String mail) {
+        this.mail = mail;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 }

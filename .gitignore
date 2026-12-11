@@ -28,3 +28,6 @@
 ### Personal Files ###
 /src/main/resources/application.yml
 /src/main/resources/keystore.p12
+
+### IDE build output ###
+/bin/

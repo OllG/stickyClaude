@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+  --color-paper: #faf6ee;
+
+  --animate-drop: drop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-pop: pop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-toast: toast 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes toast {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-stone-900 font-sans text-stone-900;
+  }
+  ::selection {
+    background: rgb(252 211 77 / 0.55);
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+
+/* cork under a warm lamp: bright spot at the top, vignette at the edges */
+@utility bg-board {
+  background-color: #6b4a2f;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(255 205 130 / 0.28), transparent 70%),
+    radial-gradient(ellipse at 50% 40%, rgb(40 24 12 / 0.38), rgb(24 14 8 / 0.78)),
+    url('/cork.jpg');
+  background-size:
+    auto,
+    auto,
+    480px;
+  background-attachment: fixed;
+}
+
+@utility bg-paper {
+  background-color: var(--color-paper);
+}
+
+/* light falling across a sheet of paper; layers over any bg-* colour */
+@utility paper-sheen {
+  background-image: linear-gradient(165deg, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0) 45%, rgb(120 80 20 / 0.06));
+}
+
+/* glossy push pin; takes its colour from bg-* */
+@utility pin {
+  border-radius: 9999px;
+  background-image: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85), transparent 38%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgb(0 0 0 / 0.28));
+  box-shadow:
+    3px 6px 5px -1px rgb(0 0 0 / 0.32),
+    inset 0 -1px 2px rgb(0 0 0 / 0.25);
+}
+
+/* soft paper shadow with a slightly lifted bottom edge */
+@utility note-shadow {
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 10px 18px -6px rgb(0 0 0 / 0.35),
+    0 22px 40px -18px rgb(0 0 0 / 0.45);
+}
+
+/* ruled lines behind the editor textarea; line-height is leading-8 (2rem) */
+@utility lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2rem - 1px),
+    rgb(0 0 0 / 0.08) calc(2rem - 1px),
+    rgb(0 0 0 / 0.08) 2rem
+  );
+  background-attachment: local;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

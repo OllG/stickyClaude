@@ -36,6 +36,7 @@ public class NoteConverter{
         noteDto.setContent(content);
         noteDto.setCreationTime(creationTime);
         noteDto.setLastEditionTime(lastEditionTime);
+        noteDto.setPosition(note.getPosition());
 
         return noteDto;
     }
@@ -60,6 +61,7 @@ public class NoteConverter{
         Note note = new Note();
         note.setId(existingNote.getId());
         note.setIdPerUser(existingNote.getIdPerUser());
+        note.setPosition(existingNote.getPosition());
 
         Optional<User> user = userRepository.findById(noteDto.getUserId());
         if(!user.isPresent()){

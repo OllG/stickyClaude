@@ -1,5 +1,6 @@
 package pl.olpinski.stickynotes.service.impl;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,9 @@ public class UserServiceImpl implements UserService {
     private MessageSource messageSource;
     private PasswordEncoder passwordEncoder;
 
+    // links in mails point to routes of the React app
+    @Value("${app.base-url:http://localhost:8080}")
+    private String baseUrl;
 
     public UserServiceImpl(UserRepository userRepository, UserConverter userConverter, MailService mailService, MessageSource messageSource, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
@@ -149,7 +153,7 @@ public class UserServiceImpl implements UserService {
                 user.getFirstName()}, Locale.getDefault());
 
         String mailText = messageSource.getMessage("mail.activation.text", new Object[]{
-                user.getLogin(), user.getToken()}, Locale.getDefault());
+                baseUrl, user.getLogin(), user.getToken()}, Locale.getDefault());
 
         mailService.sendConfirmationMail(user.getMail(), activationTitle, mailText);
     }
@@ -174,7 +178,7 @@ public class UserServiceImpl implements UserService {
 
     private void sendPasswordResetConfirmation(User user){
         String title = "Resetting password for account " + user.getLogin();
-        String text = "http://localhost:8080/new-password?login=" + user.getLogin() + "&token=" + user.getToken();
+        String text = baseUrl + "/new-password?login=" + user.getLogin() + "&token=" + user.getToken();
         mailService.sendConfirmationMail(user.getMail(), title, text);
     }
 
@@ -205,7 +209,7 @@ public class UserServiceImpl implements UserService {
 
     private void sendNewMailConfirmation(User user){
         String title = "Setting ne mail for account: " + user.getLogin();
-        String text = "http://localhost:8080/confirm-mail?login=" + user.getLogin() + "&token=" + user.getToken();
+        String text = baseUrl + "/confirm-mail?login=" + user.getLogin() + "&token=" + user.getToken();
         mailService.sendConfirmationMail(user.getTempMail(), title, text);
     }
 

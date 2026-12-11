@@ -1,35 +1,37 @@
 <b>StickyNotes</b>
 
-Simple Spring Webapp for storing simple notes.
+Full-stack note-taking app: a Spring Boot REST API with a React single-page frontend.
 
-CRUD operations on Notes linked to user account,
+- CRUD operations on notes linked to a user account, shown as a cork board of sticky notes
+- Registration of an account with e-mail confirmation
+- Password reset via the attached e-mail
+- Changing the e-mail attached to the account
 
-Registration of an account with e-mail confirmation
-Possibility to reset Password via attached e-mail
-User can change e-mail attached to account aswell
+Used in this project:
 
+- Backend: Spring Boot 2.1, Spring MVC (REST), Spring Data JPA, Spring Security (session cookie), H2, Gradle
+- Frontend: React 18, TypeScript, Vite, Tailwind CSS, React Router
 
-Used in this Project:
+## Running
 
-Spring, Spring Boot, Spring MVC, Spring Data,
-Spring Security and H2 database, Thymeleaf
-Gradle
+Requires JDK 8–11 and Node.js with npm.
 
+```bash
+SPRING_MAIL_HOST=localhost ./gradlew bootRun    # builds the frontend too, serves everything on :8080
+```
 
-<b>Missing</b>
+Log in as `Mike` or `Anna` (password `qwerty`).
 
-There is missing yaml file 
-with properties for mail sender and https protocol.
-(don't want passwords on public)
-On application.properties file you can find template to fulfiil properties,
-so application will be able to send confirmation mails.
-I focus on back end development, so I used just simplest visual representation.
+For frontend development with hot reload, run the backend as above (or with `-PskipFrontend`), then:
 
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173, proxies /api to :8080
+```
 
-Project is quite simple and small, but it delivers fully functioning authorization process.
-Users can create account, with password and e-mail, and only this user can access his private notes.
-This offers a wide range of possibilities in implementing new features to this app
-(fairly eaisly it could be developed as communicator, just by adding messages between users.
-Also it could be used as backend server for some kind of online game).
+## Mail settings
 
-If I will continue on this project I will probably convert it to API that will be contacted via specified client.
+The YAML file with the mail sender and HTTPS properties is not in the repository, so passwords stay private.
+`application.properties` has a template you can fill in so the application can send confirmation mails.
+Links in the mails use `app.base-url` (default `http://localhost:8080`).

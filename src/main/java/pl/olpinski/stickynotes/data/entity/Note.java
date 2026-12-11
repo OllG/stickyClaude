@@ -26,6 +26,10 @@ public class Note {
     private LocalDateTime creationTime;
     private LocalDateTime lastEditionTime;
 
+    // place on the board in the "custom order" mode; null = never arranged (shown first)
+    @Column(name = "board_position")
+    private Integer position;
+
     @PreRemove
     private  void RemoveFromUser()
     {
@@ -86,5 +90,13 @@ public class Note {
 
     public void setLastEditionTime(LocalDateTime lastEditionTime) {
         this.lastEditionTime = lastEditionTime;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
     }
 }
