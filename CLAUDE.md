@@ -26,7 +26,7 @@ Without `spring.mail.host`, Spring Boot creates no `JavaMailSender`, so `MailSer
 
 ## Dev data
 
-`data.sql` seeds the user `Mike` / `qwerty` with several notes. The H2 console is at `/h2-console` (JDBC URL `jdbc:h2:mem:testdb`). All data is lost on restart.
+`data.sql` seeds the users `Mike` and `Anna` (both password `qwerty`) with notes; seeded global ids start at 101 so they differ from `idPerUser`. The H2 console is at `/h2-console` (JDBC URL `jdbc:h2:mem:testdb`). All data is lost on restart.
 
 ## Architecture
 
@@ -36,7 +36,9 @@ Code is under `pl.olpinski.stickynotes`. The flow is `web.controller` → `servi
 
 **The principal is the user's `Long` id**; cast `authentication.getPrincipal()` to `Long`. The login is stored in `authentication.getDetails()` for display (the navbar), so `authentication.getName()` on an authenticated user returns the id as text.
 
-**Authorization** for notes is a manual `HasAccess(noteId, userId)` call in each `NoteController` handler, so new note endpoints must call it themselves. The edit form posts `userId` as a hidden field, and it is trusted when saving.
+**Note ids**: the web layer (URLs, forms, `NoteDto.id`) only ever sees `Note.idPerUser`, numbered per owner (highest + 1). The global `Note.id` stays inside the service and data layers; `NoteServiceImpl.findGlobalNoteId` translates between them.
+
+**Authorization** for notes is a manual `HasAccess(idPerUser, userId)` call in each `NoteController` handler, so new note endpoints must call it themselves. The controller overwrites the edit form's hidden `userId` with the principal's id.
 
 **Mailed links** all rely on the single `User.token` field, which is regenerated on registration, activation, reset request, password change and mail change, so a newer flow invalidates older links. A pending new address is held in `User.tempMail`. The links are hard-coded to `http://localhost:8080` (`messages.properties` and `UserServiceImpl`). Public paths must be listed in `WebSecurityConfig`.
 

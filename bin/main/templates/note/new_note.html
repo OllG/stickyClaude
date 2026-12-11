@@ -13,15 +13,12 @@
 
         <div class="note-navbar">
             <a class="note-nav" th:href="|/notes|">Back</a>
+            <button type="submit" form="note-form" class="note-nav">Save</button>
         </div>
-        <form action="/note/new" method="post">
+        <form id="note-form" action="/note/new" method="post">
             <input type="hidden" th:value="${user_id}">
             <input type="text" name="title" class="new-title" placeholder="Title"><br/>
             <textarea name="content" class="new-content" placeholder="Note content"></textarea><br/>
-
-            <div style="text-align: right">
-                <input type="submit" value="save" style="margin-right: 50px">
-            </div>
         </form>
     </div>
 </body>

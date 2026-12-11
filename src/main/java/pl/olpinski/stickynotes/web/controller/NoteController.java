@@ -6,7 +6,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import pl.olpinski.stickynotes.data.entity.Note;
 import pl.olpinski.stickynotes.data.dto.NoteCreationDto;
 import pl.olpinski.stickynotes.data.dto.NoteDto;
 import pl.olpinski.stickynotes.service.NoteService;
@@ -33,7 +32,7 @@ public class NoteController {
             return "redirect:/notes";
         }
 
-        NoteDto noteDto = noteService.getNoteById(id);
+        NoteDto noteDto = noteService.getNoteById(id, (Long) authentication.getPrincipal());
         model.addAttribute("note", noteDto);
         return "note/note";
     }
@@ -45,7 +44,7 @@ public class NoteController {
             return "redirect:/notes";
         }
 
-        NoteDto note = noteService.getNoteById(id);
+        NoteDto note = noteService.getNoteById(id, (Long) authentication.getPrincipal());
         model.addAttribute("note", note);
         return "/note/edit_note";
     }
@@ -60,7 +59,7 @@ public class NoteController {
         }
 
         noteDto.setUserId(userId);
-        Note savedNote = noteService.editNote(noteDto);
+        NoteDto savedNote = noteService.editNote(noteDto);
 
         return new ModelAndView("redirect:/note/" + savedNote.getId());
     }
@@ -72,7 +71,7 @@ public class NoteController {
             return "redirect:/notes";
         }
 
-        noteService.RemoveNote(id);
+        noteService.RemoveNote(id, (Long) authentication.getPrincipal());
         return "redirect:/notes";
     }
 
@@ -88,7 +87,7 @@ public class NoteController {
 
         Long userId = (Long) authentication.getPrincipal();
         noteCreationDto.setUserId(userId);
-        Note savedNote = noteService.createNote(noteCreationDto);
+        NoteDto savedNote = noteService.createNote(noteCreationDto);
 
         return new ModelAndView("redirect:/note/" + savedNote.getId());
     }

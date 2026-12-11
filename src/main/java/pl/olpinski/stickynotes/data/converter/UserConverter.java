@@ -2,17 +2,14 @@ package pl.olpinski.stickynotes.data.converter;
 
 import org.springframework.stereotype.Component;
 import pl.olpinski.stickynotes.data.dto.UserDetailsDto;
-import pl.olpinski.stickynotes.data.entity.Note;
 import pl.olpinski.stickynotes.data.entity.User;
 import pl.olpinski.stickynotes.data.dto.UserCreationDto;
 import pl.olpinski.stickynotes.data.dto.NoteDto;
 import pl.olpinski.stickynotes.data.dto.UserDto;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
@@ -33,14 +30,15 @@ public class UserConverter {
         userDto.setPassword(object.getPassword());
         userDto.setMail(object.getMail());
 
-        Set<Note> set = object.getNotes();
-        Set<NoteDto> noteDtoSet;// = new HashSet<>();
+        // newest change first; the higher id wins a tie
+        Comparator<NoteDto> newestFirst = Comparator.comparing(UserConverter::lastChange)
+                .thenComparing(NoteDto::getId)
+                .reversed();
 
-        noteDtoSet = set.stream().map(note -> noteConverter.convert(note)).collect(Collectors.toSet());
-
-        List<NoteDto> noteDtoList = new ArrayList<>(noteDtoSet);
-        if(noteDtoList != null)
-            noteDtoList.sort(new SortByEditDate());
+        List<NoteDto> noteDtoList = object.getNotes().stream()
+                .map(noteConverter::convert)
+                .sorted(newestFirst)
+                .collect(Collectors.toList());
 
         userDto.setNotes(noteDtoList);
 
@@ -73,24 +71,8 @@ public class UserConverter {
 
         return user;
     }
-}
 
-class SortByEditDate implements Comparator<NoteDto>
-{
-    public  int compare(NoteDto a, NoteDto b){
-
-        return GetLastEditTimeOrCreationTime(b).compareTo(GetLastEditTimeOrCreationTime(a));
-    }
-
-
-
-    private LocalDateTime GetLastEditTimeOrCreationTime(NoteDto note)
-    {
-        if(note.getLastEditionTime() != null){
-            return  note.getLastEditionTime();
-        }
-        else{
-            return note.getCreationTime();
-        }
+    private static LocalDateTime lastChange(NoteDto note) {
+        return note.getLastEditionTime() != null ? note.getLastEditionTime() : note.getCreationTime();
     }
 }

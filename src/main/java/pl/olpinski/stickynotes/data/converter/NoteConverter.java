@@ -22,7 +22,7 @@ public class NoteConverter{
     //@Override
     public NoteDto convert(Note note) {
         //zmienic user id na user dto i ustawiac przy konwersji usera
-        Long id = note.getId();
+        Long id = note.getIdPerUser();
         Long userId = note.getUser().getId();
         String title = note.getTitle();
         String content = note.getContent();
@@ -56,9 +56,10 @@ public class NoteConverter{
         //return null;
     }
 
-    public Note editNoteConversion(NoteDto noteDto){
+    public Note editNoteConversion(NoteDto noteDto, Note existingNote){
         Note note = new Note();
-        note.setId(noteDto.getId());
+        note.setId(existingNote.getId());
+        note.setIdPerUser(existingNote.getIdPerUser());
 
         Optional<User> user = userRepository.findById(noteDto.getUserId());
         if(!user.isPresent()){

@@ -28,8 +28,8 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public NoteDto getNoteById(Long id){
-        Optional<Note> optNote = noteRepository.findById(id);
+    public NoteDto getNoteById(Long idPerUser, Long userId){
+        Optional<Note> optNote = findGlobalNoteId(idPerUser, userId).flatMap(noteRepository::findById);
         if (optNote.isPresent()){
             NoteDto note = noteConverter.convert(optNote.get());
             return note;
@@ -38,34 +38,45 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public boolean HasAccess(Long noteId, Long userId)
+    public boolean HasAccess(Long idPerUser, Long userId)
     {
-        Long ownerId = noteRepository.findById(noteId).get().getUser().getId();
-        return ownerId.equals(userId);
+        return findGlobalNoteId(idPerUser, userId).isPresent();
     }
 
     @Override
-    public Note createNote(NoteCreationDto noteDto) {
+    public NoteDto createNote(NoteCreationDto noteDto) {
         Note note = noteConverter.createNewNoteConversion(noteDto);
+        note.setIdPerUser(nextIdPerUser(noteDto.getUserId()));
         note.setCreationTime(LocalDateTime.now());
-        return noteRepository.save(note);
+        return noteConverter.convert(noteRepository.save(note));
     }
 
     @Override
-    public Note editNote(NoteDto noteDto) {
-        Optional<Note> optNote = noteRepository.findById(noteDto.getId());
+    public NoteDto editNote(NoteDto noteDto) {
+        Optional<Note> optNote = findGlobalNoteId(noteDto.getId(), noteDto.getUserId())
+                .flatMap(noteRepository::findById);
         if (!optNote.isPresent()){
             throw new RuntimeException("Próbujesz edytować notatkę, która nie istnieje");
         }
-        Note editedNote = noteConverter.editNoteConversion(noteDto);
+        Note editedNote = noteConverter.editNoteConversion(noteDto, optNote.get());
         editedNote.setCreationTime(optNote.get().getCreationTime());
         editedNote.setLastEditionTime(LocalDateTime.now());
         Note savedNote = noteRepository.save(editedNote);
-        return savedNote;
+        return noteConverter.convert(savedNote);
     }
 
     @Override
-    public void RemoveNote(Long id) {
-        noteRepository.deleteById(id);
+    public void RemoveNote(Long idPerUser, Long userId) {
+        findGlobalNoteId(idPerUser, userId).ifPresent(noteRepository::deleteById);
+    }
+
+    private Optional<Long> findGlobalNoteId(Long idPerUser, Long userId) {
+        return noteRepository.findByUserIdAndIdPerUser(userId, idPerUser).map(Note::getId);
+    }
+
+    private Long nextIdPerUser(Long userId) {
+        return noteRepository.findTopByUserIdOrderByIdPerUserDesc(userId)
+                .map(note -> note.getIdPerUser() + 1)
+                .orElse(1L);
     }
 }

@@ -1,18 +1,17 @@
 package pl.olpinski.stickynotes.service;
 
-import pl.olpinski.stickynotes.data.entity.Note;
 import pl.olpinski.stickynotes.data.dto.NoteCreationDto;
 import pl.olpinski.stickynotes.data.dto.NoteDto;
 
 public interface NoteService {
 
-    NoteDto getNoteById(Long id);
+    NoteDto getNoteById(Long idPerUser, Long userId);
 
-    Note createNote(NoteCreationDto noteCreationDto);
+    NoteDto createNote(NoteCreationDto noteCreationDto);
 
-    Note editNote(NoteDto noteDto);
+    NoteDto editNote(NoteDto noteDto);
 
-    void RemoveNote(Long id);
+    void RemoveNote(Long idPerUser, Long userId);
 
-    public boolean HasAccess(Long noteId, Long userId);
+    public boolean HasAccess(Long idPerUser, Long userId);
 }

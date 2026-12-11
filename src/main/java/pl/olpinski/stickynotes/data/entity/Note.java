@@ -4,11 +4,16 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"USER_ID", "id_per_user"}))
 public class Note {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // note number within its owner's notes; the only id the web layer sees
+    @Column(name = "id_per_user")
+    private Long idPerUser;
 
     @ManyToOne
     @JoinColumn(name = "USER_ID")
@@ -33,6 +38,14 @@ public class Note {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getIdPerUser() {
+        return idPerUser;
+    }
+
+    public void setIdPerUser(Long idPerUser) {
+        this.idPerUser = idPerUser;
     }
 
     public User getUser() {

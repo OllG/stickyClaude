@@ -11,23 +11,24 @@
 
         <div class="note-navbar">
             <a class="note-nav" th:href="|/notes|">Back</a>
+            <a class="note-nav" th:href="|/note/${note.id}/edit|">Edit</a>
         </div>
 
         <p class="note-title" th:text="${note.title}">Title</p>
         <p th:text="${note.content}" class="note-content">Content</p>
         <br/>
         <div class="note-dates">
-        <p class="date" th:text="${note.creationTime}"></p>
-        <p class="date" th:text="${note.lastEditionTime}"></p>
+        <p class="date" th:text="|Created ${#temporals.format(note.creationTime, 'HH:mm dd.MM.yyyy')}|"></p>
+        <p class="date" th:if="${note.lastEditionTime != null}"
+           th:text="|Edited ${#temporals.format(note.lastEditionTime, 'HH:mm dd.MM.yyyy')}|"></p>
         </div>
         <br/>
 
-        <div style="position: absolute; bottom: 20px; right: 20px">
-            <a class="note-nav" th:href="|/note/${note.id}/edit|">Edit</a>
-            <form action="/note/${note.id}/delete" method="post" style="display: inline;"
+        <div style="position: absolute; bottom: 20px; left: 20px">
+            <form th:action="|/note/${note.id}/delete|" method="post" style="display: inline;"
                   onsubmit="return confirm('Are you sure you want to delete this note?');">
                 <input type="hidden" th:value="${note.id}" name="id">
-                <input type="submit" value="delete">
+                <button type="submit" class="note-nav">Delete</button>
             </form>
         </div>
     </div>

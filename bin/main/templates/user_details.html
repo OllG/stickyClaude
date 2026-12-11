@@ -35,7 +35,7 @@
             </tr>
             <tr>
                 <th>Created:</th>
-                <td th:text="${user.creationTime}"></td>
+                <td th:text="${#temporals.format(user.creationTime, 'HH:mm dd.MM.yyyy')}"></td>
             </tr>
         </table>
 
