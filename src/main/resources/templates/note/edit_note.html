@@ -5,7 +5,7 @@
     <title>Edit Note</title>
     <link rel="stylesheet" href="../../static/style.css" th:href="|@{../../style.css}|">
 </head>
-<body th:style="|background-image: url(@{../../cork.jpg})|" style="background-image: url('../../static/cork.jpg')">
+<body style="background-color: #182A3A;">
 
     <div th:insert="frags/navbar"> </div>
 
@@ -20,7 +20,10 @@
             <input type="hidden" th:value="${note.id}" th:name="id">
             <input type="text" name="title" th:value="${note.title}" th:name="title" class="new-title"><br/>
             <textarea name="content" th:text="${note.content}" th:name="content" class="new-content"></textarea><br/>
-            <input type="submit">
+
+            <div style="text-align: right">
+                <input type="submit" value="save" style="margin-right: 50px">
+            </div>
         </form>
     </div>
 </body>

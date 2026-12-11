@@ -10,12 +10,7 @@
     <div class="note">
 
         <div class="note-navbar">
-            <form action="/note/${note.id}/delete" method="post" style="display: inline;">
-                <input type="hidden" th:value="${note.id}" name="id">
-                <input type="submit" value="delete" style="display: inline;">
-            </form>
             <a class="note-nav" th:href="|/notes|">Back</a>
-            <a class="note-nav" th:href="|/note/${note.id}/edit|">Edit</a>
         </div>
 
         <p class="note-title" th:text="${note.title}">Title</p>
@@ -26,6 +21,15 @@
         <p class="date" th:text="${note.lastEditionTime}"></p>
         </div>
         <br/>
+
+        <div style="position: absolute; bottom: 20px; right: 20px">
+            <a class="note-nav" th:href="|/note/${note.id}/edit|">Edit</a>
+            <form action="/note/${note.id}/delete" method="post" style="display: inline;"
+                  onsubmit="return confirm('Are you sure you want to delete this note?');">
+                <input type="hidden" th:value="${note.id}" name="id">
+                <input type="submit" value="delete">
+            </form>
+        </div>
     </div>
 
 </body>

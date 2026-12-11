@@ -5,7 +5,7 @@
     <title>New note</title>
     <link rel="stylesheet" href="../../static/style.css" th:href="|@{../../style.css}|">
 </head>
-<body th:style="|background-image: url(@{../../cork.jpg})|" style="background-image: url('../../static/cork.jpg')">
+<body style="background-color: #182A3A;">
 
     <div th:insert="frags/navbar"> </div>
 
@@ -20,7 +20,7 @@
             <textarea name="content" class="new-content" placeholder="Note content"></textarea><br/>
 
             <div style="text-align: right">
-                <input type="submit" style="margin-right: 50px">
+                <input type="submit" value="save" style="margin-right: 50px">
             </div>
         </form>
     </div>

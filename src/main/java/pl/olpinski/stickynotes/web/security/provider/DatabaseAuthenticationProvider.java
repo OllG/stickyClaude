@@ -41,8 +41,11 @@ public class DatabaseAuthenticationProvider implements AuthenticationProvider {
             }
             //Success
             else {
-                return new UsernamePasswordAuthenticationToken(
-                        login, password, new ArrayList<>());
+                UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
+                        id, password, new ArrayList<>());
+                //login is only for display, the user is identified by id
+                token.setDetails(userDto.getLogin());
+                return token;
             }
         } else {
             System.out.println("Error while logging");

@@ -28,8 +28,8 @@ public class UserController {
 
     @GetMapping({"/notes", "", "/", "notes/"})
     public String userNotes(Model model, Authentication authentication){
-        String login = (String)authentication.getPrincipal();
-        UserDto userDto = userService.findUserByLogin(login);
+        Long id = (Long) authentication.getPrincipal();
+        UserDto userDto = userService.findUserById(id);
         model.addAttribute("user", userDto);
         System.out.println(authentication.getDetails());
         return "notes";

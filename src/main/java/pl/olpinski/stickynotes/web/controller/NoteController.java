@@ -26,17 +26,12 @@ public class NoteController {
         this.userService = userService;
     }
 
-
-
     @GetMapping("/{id}")
-    public String note(@PathVariable Long id, Model model, Authentication authentication){
+    public String note(@PathVariable Long id, Model model, Authentication authentication) {
 
-        if(!HasAccess(id, (String)authentication.getPrincipal()))
-        {
+        if (!HasAccess(id, (Long) authentication.getPrincipal())) {
             return "redirect:/notes";
         }
-
-
 
         NoteDto noteDto = noteService.getNoteById(id);
         model.addAttribute("note", noteDto);
@@ -44,10 +39,9 @@ public class NoteController {
     }
 
     @GetMapping("/{id}/edit")
-    public String editNoteForm(@PathVariable Long id, Model model, Authentication authentication){
+    public String editNoteForm(@PathVariable Long id, Model model, Authentication authentication) {
 
-        if(!HasAccess(id, (String )authentication.getPrincipal()))
-        {
+        if (!HasAccess(id, (Long) authentication.getPrincipal())) {
             return "redirect:/notes";
         }
 
@@ -57,23 +51,24 @@ public class NoteController {
     }
 
     @PostMapping("/{id}/edit")
-    public ModelAndView editNote(NoteDto noteDto, Authentication authentication){
+    public ModelAndView editNote(NoteDto noteDto, Authentication authentication) {
 
-        if(!HasAccess(noteDto.getId(), (String)authentication.getPrincipal()))
-        {
-            return new ModelAndView( "redirect:/notes");
+        Long userId = (Long) authentication.getPrincipal();
+
+        if (!HasAccess(noteDto.getId(), userId)) {
+            return new ModelAndView("redirect:/notes");
         }
 
+        noteDto.setUserId(userId);
         Note savedNote = noteService.editNote(noteDto);
 
         return new ModelAndView("redirect:/note/" + savedNote.getId());
     }
 
     @PostMapping("/{id}/delete")
-    public String deleteNote(@RequestParam("id") Long id, Authentication authentication){
+    public String deleteNote(@RequestParam("id") Long id, Authentication authentication) {
 
-        if(!HasAccess(id, (String)authentication.getPrincipal()))
-        {
+        if (!HasAccess(id, (Long) authentication.getPrincipal())) {
             return "redirect:/notes";
         }
 
@@ -82,14 +77,14 @@ public class NoteController {
     }
 
     @GetMapping("/new")
-    public String newNoteForm(Model model, Authentication authentication){
+    public String newNoteForm(Model model, Authentication authentication) {
 
         model.addAttribute("user_id", authentication.getPrincipal());
         return "/note/new_note";
     }
 
     @PostMapping("/new")
-    public ModelAndView addNewNote(Model model, NoteCreationDto noteCreationDto, Authentication authentication){
+    public ModelAndView addNewNote(Model model, NoteCreationDto noteCreationDto, Authentication authentication) {
 
         Long userId = (Long) authentication.getPrincipal();
         noteCreationDto.setUserId(userId);
@@ -98,8 +93,7 @@ public class NoteController {
         return new ModelAndView("redirect:/note/" + savedNote.getId());
     }
 
-    private boolean HasAccess(Long noteId, String userLogin)
-    {
-        return noteService.HasAccess(noteId, userLogin);
+    private boolean HasAccess(Long noteId, Long userId) {
+        return noteService.HasAccess(noteId, userId);
     }
 }

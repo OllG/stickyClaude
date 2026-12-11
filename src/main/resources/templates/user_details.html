@@ -5,39 +5,41 @@
     <title th:text="${user.login}">Login</title>
     <link rel="stylesheet" href="../static/style.css" th:href="|@{../style.css}|">
 </head>
-<body th:style="|background-image: url(@{../../cork.jpg})|" style="background-image: url('../../static/cork.jpg')">
+<body style="background-color: #182A3A;">
 
     <div th:insert="frags/navbar"> </div>
 
-    <div style="margin-top: 120px;" class="note">
+    <div class="note">
 
-        <div style="width: 380px; margin: auto; padding-top: 20px;">
-            <table style="padding-top: 40px;">
-                <tr>
-                    <td style="width: 200px; text-align: left">Login: </td>
-                    <td style="text-align: right" th:text="${user.login}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; width: 200px;">E-Mail: </td>
-                    <td th:text="${user.mail}" style="text-align: right"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; width: 200px;">First Name:</td>
-                    <td th:text="${user.firstName}" style="text-align: right"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; width: 200px;">Last Name:</td>
-                    <td th:text="${user.lastName}" style="text-align: right"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; width: 200px;">Creation Time:</td>
-                    <td th:text="${user.creationTime}" style="text-align: right"></td>
-                </tr>
-            </table>
-            <div style="text-align: left; padding-left: 15px; padding-top: 30px">
-                <a href="/change-mail">Change mail</a>
-            </div>
-        </div>
+        <div class="note-navbar">
+            <a class="note-nav" th:href="@{/notes}">Back</a>        </div>
+
+        <p class="note-title">User info</p>
+
+        <table class="user-info">
+            <tr>
+                <th>Login:</th>
+                <td th:text="${user.login}"></td>
+            </tr>
+            <tr>
+                <th>E-Mail:</th>
+                <td th:text="${user.mail}"></td>
+            </tr>
+            <tr>
+                <th>First name:</th>
+                <td th:text="${user.firstName}"></td>
+            </tr>
+            <tr>
+                <th>Last name:</th>
+                <td th:text="${user.lastName}"></td>
+            </tr>
+            <tr>
+                <th>Created:</th>
+                <td th:text="${user.creationTime}"></td>
+            </tr>
+        </table>
+
+        <a class="note-nav" th:href="@{/change-mail}" style="position: absolute; bottom: 20px; right: 20px">Change mail</a>
     </div>
 </body>
 </html>

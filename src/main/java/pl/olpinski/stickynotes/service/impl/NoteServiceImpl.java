@@ -38,10 +38,10 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public boolean HasAccess(Long noteId, String userLogin)
+    public boolean HasAccess(Long noteId, Long userId)
     {
-        String loginByNote = noteRepository.findById(noteId).get().getUser().getLogin();
-        return loginByNote.equalsIgnoreCase(userLogin);
+        Long ownerId = noteRepository.findById(noteId).get().getUser().getId();
+        return ownerId.equals(userId);
     }
 
     @Override
